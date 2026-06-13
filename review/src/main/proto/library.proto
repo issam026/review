@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package library;
+
+option java_package = "com.adg.review.grpc";
+option java_outer_classname = "LibraryProto";
+
+service LibraryService {
+    rpc VerifyOwnership (OwnershipRequest) returns (OwnershipResponse);
+}
+
+message OwnershipRequest {
+    string username = 1;
+    int64  gameId   = 2;
+}
+
+message OwnershipResponse {
+    bool ownsGame = 1;
+}
